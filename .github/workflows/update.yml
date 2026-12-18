@@ -1,0 +1,24 @@
+name: Update Playlist
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Clean logos
+        run: |
+          URL="http://iptvin.ru/p/?zabava2"
+          curl -sL "$URL" | sed -E 's/tvg-logo="[^"]*"/tvg-logo=""/g' > playlist.m3u
+      - name: Commit file
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add playlist.m3u
+          git diff --quiet && git diff --staged --quiet || (git commit -m "update" && git push)
