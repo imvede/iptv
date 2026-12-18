@@ -15,7 +15,7 @@ jobs:
       - name: Clean logos
         run: |
           URL="http://iptvin.ru/p/?zabava2"
-          curl -sL "$URL" | sed -E 's/tvg-logo="[^"]*"/tvg-logo=""/g' > playlist.m3u
+          curl -sL -A "Televizo/1.9.4.0 (Android)" "$URL" | sed -E 's/tvg-logo="[^"]*"/tvg-logo=""/g' > playlist.m3u
       - name: Commit file
         run: |
           git config user.name "github-actions"
