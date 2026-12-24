@@ -1,8 +1,8 @@
 #EXTM3U deinterlace=1 m3uautoload=1 url-tvg="https://raw.githubusercontent.com/Lorax121/epg_v2/main/data/EPG_LITE.xml.gz" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}"
-#EXTINF:-1 ,-zabava 05.12.26 22:39 User: No-Auth IP: 46.147.102.34 iptvin.ru channels 345 
+#EXTINF:-1 ,-zabava 05.12.26 22:39 User: No-Auth IP: 5.167.115.153 iptvin.ru channels 345 
 http://iptv.iptvin.ru/weather.php
 #EXTINF:-1 tvg-id="pervy" group-title="Эфирные"   channelId="125" tvg-name="Первый канал",Первый канал HD (Outside)
-http://er-cdn.ertelecom.ru/os/video/hls/bcec98e8092baf4b5ccbca6c65ebd56c594171c461775ad4cb9b76627a50274fafd7ad595f21b4115ce830237dcb2d94bcfc561883da2ddecb6c3f106a27a4644086cc2073c5bc52afc47cb4405d256350aa4fbe7f59b399a196c87f18eec5c7e6cdbcd1e6e1b02fb31dfbbe3804d42b78b72df3fff9e52f8b5b3b68689cbc1e95b7961aa129890fe4fc59ce6d90cc42e67076ba4f00a524d2eb3a79139000463fb926e5c2793fca69f693ef3da7fd65507881f6a5171d93b97d9190b5781ac21f7b41ba62403c0f1f091b97a1d3ed4fd5f127284f07648131731a170c8725c1e9e724a7eb7009d182b8d443e977b3efbd03613b9a3a852726cd155ac74e9d3c509ffe654330aad054ae1c3f608c0bd2ad8b6b4ae4546d9e019ede44664f937466b32e6ade07f0bd2b1471b639cd9bb32d91ef821b7c7da246635a18ca64947b97b464096e30297790503a68e65e47a7d1fa2eba221bd5ff8c5585a7cf2d95cec2fde845073d1a19f8332623d761883d/playlist.m3u8
+http://er-cdn.ertelecom.ru/os/video/hls/fe7b82759b00d6dfdf72b306d78843e0f701857cab4ee64a71cd2c94bf024439da7fbd384946a35d77744dffe47ee6f22f8aa62293d8213aaaf5bfc8d2bdc3ebb7bd630bd7f1e67d18d472c9bb30b3ba0f7fdd023dbdf4eea71dc15bdf58c38593f2f495c6d2f9b021411e309980e32e9d0424d1efbae228ac237283f5cfcbb853f4537ec41b522526d09a96deba114c5dd35e268b5e0c0b9f064904f3bfdbf6f51ba3929764c8c6a8629850f9fea689d5d98785a358bccde9c95b3f0ae1bd2d2ab873c47bed4869677c8c06c42383082933a6809798a13d14898007695851101798985510b18f0634e8af3074a8371001b7bee7156a7b0b7d1c79c101f2f71a21a394cb45cb29ee53b63b537d4d888651b94979d06118f90fe10b9a56517f047f4d581b45c245f7deac6ace9d56d86e6bb2bd22490423b2e012c800a33d9ef7273eb2a2fc36d27ff9bf99a564464385e7581065cc675392f2346bf82f693829836030c0bfc21a3b5f5774c6fb5fa952/playlist.m3u8
 #EXTINF:-1 tvg-id="pervy" group-title="Эфирные"  channelId="1",Первый канал
 http://zabava-htlive.cdn.ngenix.net/hls/CH_1TVSD/variant.m3u8
 #EXTINF:-1 tvg-id="rossia1" group-title="Эфирные"   channelId="2",Россия 1
@@ -21,7 +21,7 @@ http://zabava-htlive.cdn.ngenix.net/hls/CH_ZVEZDA/variant.m3u8
 http://zabava-htlive.cdn.ngenix.net/hls/CH_OTR/variant.m3u8
 #EXTINF:-1 tvg-id="5kanal-ru" group-title="Эфирные"   channelId="7",Пятый канал
 http://zabava-htlive.cdn.ngenix.net/hls/CH_5TV/variant.m3u8
-#EXTINF:-1 tvg-id="domashny" group-title="Эфирные"   channelId="941562823748",Домашний
+#EXTINF:-1 tvg-id="domashny" group-title="Эфирные"   channelId="94189720370",Домашний
 http://zabava-htlive.cdn.ngenix.net/hls/CH_DOMASHNIY/variant.m3u8
 #EXTINF:-1 tvg-id="kultura" group-title="Эфирные"   channelId="5",Россия К
 http://zabava-htlive.cdn.ngenix.net/hls/CH_RUSSIAK/variant.m3u8
@@ -453,11 +453,11 @@ http://zabava-htlive.cdn.ngenix.net/hls/CH_2X2_2/variant.m3u8
 http://zabava-htlive.cdn.ngenix.net/hls/CH_2X2_4/variant.m3u8
 #EXTINF:-1 tvg-id="2na2-pl7" group-title="Региoнальные плюс"   channelId="14" shift="+7",2x2 (+7)
 http://zabava-htlive.cdn.ngenix.net/hls/CH_2X2_7/variant.m3u8
-#EXTINF:-1 tvg-id="domashny-pl2" group-title="Региoнальные плюс"   shift="+2" channelId="941562823748",Домашний (+2)
+#EXTINF:-1 tvg-id="domashny-pl2" group-title="Региoнальные плюс"   shift="+2" channelId="94189720370",Домашний (+2)
 http://zabava-htlive.cdn.ngenix.net/hls/CH_DOMASHNY_2/variant.m3u8
-#EXTINF:-1 tvg-id="domashny-pl4" group-title="Региoнальные плюс"   shift="+4" channelId="941562823748",Домашний (+4)
+#EXTINF:-1 tvg-id="domashny-pl4" group-title="Региoнальные плюс"   shift="+4" channelId="94189720370",Домашний (+4)
 http://zabava-htlive.cdn.ngenix.net/hls/CH_DOMASHNIY_4/variant.m3u8
-#EXTINF:-1 tvg-id="domashny-pl7" group-title="Региoнальные плюс"   shift="+7" channelId="941562823748",Домашний (+7)
+#EXTINF:-1 tvg-id="domashny-pl7" group-title="Региoнальные плюс"   shift="+7" channelId="94189720370",Домашний (+7)
 http://zabava-htlive.cdn.ngenix.net/hls/CH_DOMASHNY_7/variant.m3u8
 #EXTINF:-1 tvg-id="zvezda-pl2" group-title="Региoнальные плюс"   channelId="17" shift="+2",Звезда (+2)
 http://zabava-htlive.cdn.ngenix.net/hls/CH_ZVEZDA_2/variant.m3u8
