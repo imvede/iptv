@@ -1,5 +1,5 @@
 #EXTM3U deinterlace=1 m3uautoload=1 url-tvg="https://raw.githubusercontent.com/Lorax121/epg_v2/main/data/EPG_LITE.xml.gz" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}"
-#EXTINF:-1 ,-zabava 05.12.26 22:39 User: No-Auth IP: 5.167.115.153 iptvin.ru channels 345 
+#EXTINF:-1 ,-zabava 24.12.26 19:33 User: No-Auth IP: 5.167.115.153 iptvin.ru channels 346 
 http://iptv.iptvin.ru/weather.php
 #EXTINF:-1 tvg-id="pervy" group-title="Эфирные"   channelId="125" tvg-name="Первый канал",Первый канал HD (Outside)
 http://er-cdn.ertelecom.ru/os/video/hls/fe7b82759b00d6dfdf72b306d78843e0f701857cab4ee64a71cd2c94bf024439da7fbd384946a35d77744dffe47ee6f22f8aa62293d8213aaaf5bfc8d2bdc3ebb7bd630bd7f1e67d18d472c9bb30b3ba0f7fdd023dbdf4eea71dc15bdf58c38593f2f495c6d2f9b021411e309980e32e9d0424d1efbae228ac237283f5cfcbb853f4537ec41b522526d09a96deba114c5dd35e268b5e0c0b9f064904f3bfdbf6f51ba3929764c8c6a8629850f9fea689d5d98785a358bccde9c95b3f0ae1bd2d2ab873c47bed4869677c8c06c42383082933a6809798a13d14898007695851101798985510b18f0634e8af3074a8371001b7bee7156a7b0b7d1c79c101f2f71a21a394cb45cb29ee53b63b537d4d888651b94979d06118f90fe10b9a56517f047f4d581b45c245f7deac6ace9d56d86e6bb2bd22490423b2e012c800a33d9ef7273eb2a2fc36d27ff9bf99a564464385e7581065cc675392f2346bf82f693829836030c0bfc21a3b5f5774c6fb5fa952/playlist.m3u8
@@ -243,6 +243,8 @@ http://rt-ural-nbk-htlive.cdn.ngenix.net/hls/CH_R01_OTT_MURAVLENKO_24/variant.m3
 http://rt-ural-ekt-htlive.cdn.ngenix.net/hls/CH_R04_OTT_MIGOR_URAL_KRASN/variant.m3u8
 #EXTINF:-1 tvg-id="saxa" group-title="Региoнальные"  channelId="1744",НВК Саха (Якутск)
 http://s34351.cdn.ngenix.net/hls/CH_R03_OTT_DV_YKT_NVC_OTT/variant.m3u8
+#EXTINF:-1 tvg-id="nntv" group-title="Региoнальные"  channelId="1388",ННТВ
+http://rt-vlg-nn-htlive.cdn.ngenix.net/hls/CH_R02_NNTV/variant.m3u8
 #EXTINF:-1 tvg-id="nnt" group-title="Региoнальные",ННТ-Махачкала (Дагестан)
 http://rt-sth-mahachk-htlive.cdn.ngenix.net/hls/CH_R01_NNT/variant.m3u8
 #EXTINF:-1 tvg-id="49kanal" group-title="Региoнальные"   channelId="271",НСК 49
