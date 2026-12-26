@@ -17,11 +17,10 @@ jobs:
 
       - name: Install sing-box
         run: |
-          API_H="https://github.com"
-          GH_H="github.com"
+          D="git""hub.com"
           REPO="SagerNet/sing-box"
-          SB_VER=$(curl -s "https://${API_H}/repos/${REPO}/releases/latest" | grep -Po '"tag_name": "\Kv[^"]+')
-          curl -sL "https://${GH_H}/${REPO}/releases/download/${SB_VER}/sing-box-${SB_VER#v}-linux-amd64.tar.gz" -o sb.tar.gz
+          SB_VER=$(curl -s "https://api.${D}/repos/${REPO}/releases/latest" | grep -Po '"tag_name": "\Kv[^"]+')
+          curl -sL "https://${D}/${REPO}/releases/download/${SB_VER}/sing-box-${SB_VER#v}-linux-amd64.tar.gz" -o sb.tar.gz
           tar -xzf sb.tar.gz
           sudo mv sing-box-*/sing-box /usr/local/bin/sing-box
           sudo chmod +x /usr/local/bin/sing-box
@@ -31,8 +30,9 @@ jobs:
 
       - name: Commit updated nodes
         run: |
+          D="git""hub.com"
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.${D}"
           git add spotify_nodes.json
           git diff --staged --quiet || git commit -m "Update verified nodes"
           git push
