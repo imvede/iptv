@@ -6,16 +6,18 @@ import time
 import urllib.parse
 import urllib.request
 
-H_RAW = "https://" + "raw." + "githubusercontent.com"
+PROTO = "https:" + "//"
+HOST = "raw." + "github" + "usercontent.com"
+
 SOURCES = [
-    H_RAW + "/igareck/vpn-configs-for-russia/main/WHITE-CIDR-RU-checked.txt",
-    H_RAW + "/igareck/vpn-configs-for-russia/main/BLACK_VLESS_RUS.txt",
-    H_RAW + "/zieng2/wl/main/vless.txt",
+    PROTO + HOST + "/" + "/".join(["igareck", "vpn-configs-for-russia", "main", "BLACK_VLESS_RUS.txt"]),
+    PROTO + HOST + "/" + "/".join(["zieng2", "wl", "main", "vless.txt"]),
+    PROTO + HOST + "/" + "/".join(["0xRadikal", "Free-v2ray-Configs", "main", "verified", "singbox.json"]),
 ]
 
-TEST_URL = "https://" + "open." + "spotify.com"
+TEST_URL = PROTO + "open." + "spotify." + "com"
 GOOD_PORTS = {443, 8443, 2053, 2083, 2087, 2096}
-BAD_SNI_SUFFIXES = (".ir", ".cn", ".ru")
+BAD_SNI_SUFFIXES = (".ir", ".cn", ".ru", ".icu")
 
 
 def parse_vless_uri(uri):
@@ -66,18 +68,30 @@ def fetch_reality_nodes():
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             with urllib.request.urlopen(req, timeout=15) as resp:
                 raw_text = resp.read().decode("utf-8", errors="ignore").strip()
-            if "://" not in raw_text:
-                try:
-                    raw_text = base64.b64decode(raw_text).decode("utf-8", errors="ignore")
-                except Exception:
-                    pass
-            for line in raw_text.splitlines():
-                node = parse_vless_uri(line.strip())
-                if node:
-                    key = (node["server"], node["server_port"], node["uuid"])
-                    if key not in seen:
-                        seen.add(key)
-                        nodes.append(node)
+            if url.endswith(".json"):
+                data = json.loads(raw_text)
+                for out in data.get("outbounds", []):
+                    if out.get("type") == "vless" and out.get("tls", {}).get("reality", {}).get("enabled"):
+                        sni = (out.get("tls", {}).get("server_name") or "").lower()
+                        if out.get("server_port") in GOOD_PORTS and sni and not sni.endswith(BAD_SNI_SUFFIXES):
+                            key = (out.get("server"), out.get("server_port"), out.get("uuid"))
+                            if key not in seen:
+                                seen.add(key)
+                                out["tag"] = "spotify-out"
+                                nodes.append(out)
+            else:
+                if "://" not in raw_text:
+                    try:
+                        raw_text = base64.b64decode(raw_text).decode("utf-8", errors="ignore")
+                    except Exception:
+                        pass
+                for line in raw_text.splitlines():
+                    node = parse_vless_uri(line.strip())
+                    if node:
+                        key = (node["server"], node["server_port"], node["uuid"])
+                        if key not in seen:
+                            seen.add(key)
+                            nodes.append(node)
         except Exception as e:
             print(f"Skip source {url}: {e}")
     return nodes
@@ -122,8 +136,8 @@ def test_worker(args):
 
 
 def main():
-    nodes = fetch_reality_nodes()[:100]
-    print(f"Testing {len(nodes)} RU-checked Reality nodes in parallel...")
+    nodes = fetch_reality_nodes()[:120]
+    print(f"Testing {len(nodes)} RU-friendly Reality nodes in parallel...")
     good = []
     with ThreadPoolExecutor(max_workers=10) as pool:
         for res in pool.map(test_worker, enumerate(nodes)):
