@@ -16,9 +16,9 @@ SOURCES = [
 ]
 
 TEST_URL = PROTO + "open." + "spotify." + "com"
+AI_URL = PROTO + "chat" + "gpt." + "com"
 GOOD_PORTS = {443, 8443, 2053, 2083, 2087, 2096}
 BAD_SNI_SUFFIXES = (".ir", ".cn", ".ru", ".icu")
-
 
 def parse_vless_uri(uri):
     try:
@@ -59,7 +59,6 @@ def parse_vless_uri(uri):
     except Exception:
         return None
 
-
 def fetch_reality_nodes():
     nodes = []
     seen = set()
@@ -96,7 +95,6 @@ def fetch_reality_nodes():
             print(f"Skip source {url}: {e}")
     return nodes
 
-
 def test_worker(args):
     idx, node = args
     port = 18100 + (idx % 50)
@@ -126,7 +124,12 @@ def test_worker(args):
             with open(f"/tmp/page_{port}_{idx}.html", "r", errors="ignore") as pf:
                 html = pf.read()
             if "Spotify" in html and "not available in your country" not in html.lower():
-                return (spd_val, ttfb_val, node)
+                ai_code = subprocess.check_output(
+                    ["curl", "-s", "-o", "/dev/null", "-w", "%{http_code}", "-m", "4", "-x", f"socks5h://127.0.0.1:{port}", AI_URL],
+                    text=True
+                ).strip()
+                if ai_code in ("200", "301", "302", "307"):
+                    return (spd_val, ttfb_val, node)
     except Exception:
         pass
     finally:
@@ -134,10 +137,9 @@ def test_worker(args):
         proc.wait()
     return None
 
-
 def main():
-    nodes = fetch_reality_nodes()[:120]
-    print(f"Testing {len(nodes)} RU-friendly Reality nodes in parallel...")
+    nodes = fetch_reality_nodes()[:150]
+    print(f"Testing {len(nodes)} RU-friendly Reality nodes for Spotify + ChatGPT...")
     good = []
     with ThreadPoolExecutor(max_workers=10) as pool:
         for res in pool.map(test_worker, enumerate(nodes)):
@@ -154,7 +156,6 @@ def main():
     with open("spotify_nodes.json", "w") as f:
         json.dump(out_data, f, indent=2)
     print(f"Saved {len(good)} top nodes to spotify_nodes.json")
-
 
 if __name__ == "__main__":
     main()
