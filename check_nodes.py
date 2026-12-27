@@ -1,5 +1,6 @@
 import base64
 from concurrent.futures import ThreadPoolExecutor
+from itertools import zip_longest
 import json
 import subprocess
 import time
@@ -10,15 +11,15 @@ PROTO = "https:" + "//"
 HOST = "raw." + "github" + "usercontent.com"
 
 SOURCES = [
-    PROTO + HOST + "/" + "/".join(["igareck", "vpn-configs-for-russia", "main", "BLACK_VLESS_RUS.txt"]),
-    PROTO + HOST + "/" + "/".join(["zieng2", "wl", "main", "vless.txt"]),
+    PROTO + HOST + "/" + "/".join(["igareck", "vpn-configs-for-russia", "main", "WHITE-CIDR-RU-checked.txt"]),
     PROTO + HOST + "/" + "/".join(["0xRadikal", "Free-v2ray-Configs", "main", "verified", "singbox.json"]),
+    PROTO + HOST + "/" + "/".join(["zieng2", "wl", "main", "vless.txt"]),
+    PROTO + HOST + "/" + "/".join(["igareck", "vpn-configs-for-russia", "main", "BLACK_VLESS_RUS.txt"]),
 ]
 
 TEST_URL = PROTO + "open." + "spotify." + "com"
 AI_URL = PROTO + "chat" + "gpt." + "com"
-GOOD_PORTS = {443, 8443, 2053, 2083, 2087, 2096}
-BAD_SNI_SUFFIXES = (".ir", ".cn", ".ru", ".icu")
+BAD_SNI_SUFFIXES = (".ir", ".cn", ".ru")
 
 def parse_vless_uri(uri):
     try:
@@ -28,7 +29,7 @@ def parse_vless_uri(uri):
         uuid = parsed.username
         server = parsed.hostname
         port = parsed.port or 443
-        if not uuid or not server or port not in GOOD_PORTS:
+        if not uuid or not server:
             return None
         qs = urllib.parse.parse_qs(parsed.query)
         if qs.get("security", [""])[0] != "reality":
@@ -60,9 +61,10 @@ def parse_vless_uri(uri):
         return None
 
 def fetch_reality_nodes():
-    nodes = []
+    per_source = []
     seen = set()
     for url in SOURCES:
+        bucket = []
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             with urllib.request.urlopen(req, timeout=15) as resp:
@@ -72,12 +74,12 @@ def fetch_reality_nodes():
                 for out in data.get("outbounds", []):
                     if out.get("type") == "vless" and out.get("tls", {}).get("reality", {}).get("enabled"):
                         sni = (out.get("tls", {}).get("server_name") or "").lower()
-                        if out.get("server_port") in GOOD_PORTS and sni and not sni.endswith(BAD_SNI_SUFFIXES):
+                        if sni and not sni.endswith(BAD_SNI_SUFFIXES):
                             key = (out.get("server"), out.get("server_port"), out.get("uuid"))
                             if key not in seen:
                                 seen.add(key)
                                 out["tag"] = "spotify-out"
-                                nodes.append(out)
+                                bucket.append(out)
             else:
                 if "://" not in raw_text:
                     try:
@@ -90,10 +92,17 @@ def fetch_reality_nodes():
                         key = (node["server"], node["server_port"], node["uuid"])
                         if key not in seen:
                             seen.add(key)
-                            nodes.append(node)
+                            bucket.append(node)
         except Exception as e:
             print(f"Skip source {url}: {e}")
-    return nodes
+        per_source.append(bucket[:80])
+
+    mixed = []
+    for group in zip_longest(*per_source):
+        for item in group:
+            if item is not None:
+                mixed.append(item)
+    return mixed
 
 def test_worker(args):
     idx, node = args
@@ -120,7 +129,7 @@ def test_worker(args):
         code, spd, ttfb = res.split(":")
         spd_val = float(spd)
         ttfb_val = float(ttfb)
-        if code == "200" and spd_val >= 80000 and ttfb_val <= 2.5:
+        if code == "200" and spd_val >= 50000 and ttfb_val <= 3.0:
             with open(f"/tmp/page_{port}_{idx}.html", "r", errors="ignore") as pf:
                 html = pf.read()
             if "Spotify" in html and "not available in your country" not in html.lower():
@@ -138,14 +147,14 @@ def test_worker(args):
     return None
 
 def main():
-    nodes = fetch_reality_nodes()[:150]
-    print(f"Testing {len(nodes)} RU-friendly Reality nodes for Spotify + ChatGPT...")
+    nodes = fetch_reality_nodes()[:240]
+    print(f"Testing {len(nodes)} mixed Reality nodes for Spotify + ChatGPT...")
     good = []
-    with ThreadPoolExecutor(max_workers=10) as pool:
+    with ThreadPoolExecutor(max_workers=12) as pool:
         for res in pool.map(test_worker, enumerate(nodes)):
             if res:
                 good.append(res)
-                if len(good) >= 30:
+                if len(good) >= 20:
                     break
 
     good.sort(key=lambda x: (-x[0], x[1]))
