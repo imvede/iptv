@@ -145,7 +145,7 @@ def main():
         for res in pool.map(test_worker, enumerate(nodes)):
             if res:
                 good.append(res)
-                if len(good) >= 10:
+                if len(good) >= 30:
                     break
 
     good.sort(key=lambda x: (-x[0], x[1]))
