@@ -18,9 +18,7 @@ jobs:
       - name: Install sing-box
         run: |
           D="git""hub.com"
-          REPO="SagerNet/sing-box"
-          SB_VER=$(curl -s "https://api.${D}/repos/${REPO}/releases/latest" | grep -Po '"tag_name": "\Kv[^"]+')
-          curl -sL "https://${D}/${REPO}/releases/download/${SB_VER}/sing-box-${SB_VER#v}-linux-amd64.tar.gz" -o sb.tar.gz
+          curl -fsSL "https://${D}/SagerNet/sing-box/releases/download/v1.12.4/sing-box-1.12.4-linux-amd64.tar.gz" -o sb.tar.gz
           tar -xzf sb.tar.gz
           sudo mv sing-box-*/sing-box /usr/local/bin/sing-box
           sudo chmod +x /usr/local/bin/sing-box
