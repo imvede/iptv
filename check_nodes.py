@@ -10,7 +10,7 @@ PROTO = "https:" + "//"
 HOST = "raw." + "github" + "usercontent.com"
 
 SOURCES = [
-    PROTO + HOST + "/" + "/".join(["igareck", "vpn-configs-for-russia", "main", "WHITE-CIDR-RU-checked.txt"]),
+    PROTO + HOST + "/" + "/".join(["igareck", "vpn-configs-for-russia", "main", "BLACK_VLESS_RUS.txt"]),
 ]
 
 TEST_URL = PROTO + "open." + "spotify." + "com"
@@ -25,38 +25,65 @@ def parse_vless_uri(uri):
         uuid = parsed.username
         server = parsed.hostname
         port = parsed.port or 443
-        if not uuid or not server:
+        if not uuid or not server or server in ("0.0.0.0", "127.0.0.1"):
             return None
         qs = urllib.parse.parse_qs(parsed.query)
-        if qs.get("security", [""])[0] != "reality":
-            return None
-        sni = qs.get("sni", [""])[0]
-        pbk = qs.get("pbk", [""])[0]
-        sid = qs.get("sid", [""])[0]
+        sec = qs.get("security", [""])[0]
+        net = qs.get("type", ["tcp"])[0]
+        sni = qs.get("sni", [""])[0] or qs.get("host", [""])[0]
         fp = qs.get("fp", ["chrome"])[0]
-        flow = qs.get("flow", [""])[0]
-        if not sni or not pbk or sni.lower().endswith(BAD_SNI_SUFFIXES):
+
+        if sec not in ("reality", "tls") or not sni or sni.lower().endswith(BAD_SNI_SUFFIXES):
             return None
+
+        tls_obj = {
+            "enabled": True,
+            "server_name": sni,
+            "utls": {"enabled": True, "fingerprint": fp},
+        }
+
+        if sec == "reality":
+            pbk = qs.get("pbk", [""])[0]
+            sid = qs.get("sid", [""])[0]
+            if not pbk:
+                return None
+            tls_obj["reality"] = {"enabled": True, "public_key": pbk, "short_id": sid}
+
         node = {
             "type": "vless",
             "tag": "spotify-out",
             "server": server,
             "server_port": port,
             "uuid": uuid,
-            "tls": {
-                "enabled": True,
-                "server_name": sni,
-                "utls": {"enabled": True, "fingerprint": fp},
-                "reality": {"enabled": True, "public_key": pbk, "short_id": sid},
-            },
+            "tls": tls_obj,
         }
-        if flow:
+
+        flow = qs.get("flow", [""])[0]
+        if flow and net == "tcp":
             node["flow"] = flow
+
+        if net == "ws":
+            path = urllib.parse.unquote(qs.get("path", ["/"])[0])
+            host = qs.get("host", [sni])[0]
+            node["transport"] = {
+                "type": "ws",
+                "path": path,
+                "headers": {"Host": host},
+            }
+        elif net == "grpc":
+            svc = urllib.parse.unquote(qs.get("serviceName", [""])[0])
+            node["transport"] = {
+                "type": "grpc",
+                "service_name": svc,
+            }
+        elif net != "tcp":
+            return None
+
         return node
     except Exception:
         return None
 
-def fetch_reality_nodes():
+def fetch_nodes():
     nodes = []
     seen = set()
     for url in SOURCES:
@@ -123,14 +150,14 @@ def test_worker(args):
     return None
 
 def main():
-    nodes = fetch_reality_nodes()[:150]
-    print(f"Testing {len(nodes)} WHITE-CIDR-RU nodes for Spotify + ChatGPT...")
+    nodes = fetch_nodes()[:200]
+    print(f"Testing {len(nodes)} BLACK_VLESS_RUS nodes (Reality + TLS/WS/gRPC) for Spotify + ChatGPT...")
     good = []
     with ThreadPoolExecutor(max_workers=12) as pool:
         for res in pool.map(test_worker, enumerate(nodes)):
             if res:
                 good.append(res)
-                if len(good) >= 20:
+                if len(good) >= 25:
                     break
 
     good.sort(key=lambda x: (-x[0], x[1]))
@@ -140,7 +167,7 @@ def main():
     }
     with open("spotify_nodes.json", "w") as f:
         json.dump(out_data, f, indent=2)
-    print(f"Saved {len(good)} clean RU-accessible nodes to spotify_nodes.json")
+    print(f"Saved {len(good)} top nodes to spotify_nodes.json")
 
 if __name__ == "__main__":
     main()
