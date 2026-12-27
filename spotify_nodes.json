@@ -1,214 +1,6 @@
 {
-  "updated_at": "2026-12-27 07:49:19 UTC",
+  "updated_at": "2026-12-27 08:10:28 UTC",
   "nodes": [
-    {
-      "type": "vless",
-      "tag": "spotify-out",
-      "server": "185.206.170.102",
-      "server_port": 443,
-      "uuid": "da0c11c7-d837-4727-a018-ee7ae38be7bd",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.ubuntu.com",
-        "reality": {
-          "enabled": true,
-          "public_key": "dKE4kAMr8YkxL_kSwgzLKu0QGU8C8iPrfgb09zRhfg8",
-          "short_id": "bf073f62c1c2f9d3"
-        },
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "spotify-out",
-      "server": "185.95.231.156",
-      "server_port": 443,
-      "uuid": "1f8cf47a-b66a-4916-979f-26edfcf44eea",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.apple.com",
-        "reality": {
-          "enabled": true,
-          "public_key": "8eXftARun6KH38UZhuqIfPR1VF2DLS9RMBZEnF5k6To",
-          "short_id": "a3a578ab"
-        },
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "spotify-out",
-      "server": "209.200.246.148",
-      "server_port": 443,
-      "uuid": "ca52e2b6-fb9f-4dac-b6dc-49da9923f251",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.cloudflare.com",
-        "reality": {
-          "enabled": true,
-          "public_key": "uTmb-ytXsx8p0fkBz7A76SHpWk7_oVutIA4LGTE8BQk",
-          "short_id": "f98843107912e782"
-        },
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "spotify-out",
-      "server": "5.161.29.23",
-      "server_port": 443,
-      "uuid": "cdb5ab76-8610-45d9-b22d-dbb351e2b135",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.python.org",
-        "reality": {
-          "enabled": true,
-          "public_key": "IYPQm99cxRVVB_mrSBDHwfcuuCLBN0VtBmVf7Ad8Gjk",
-          "short_id": "f79125b987dc2e81"
-        },
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "spotify-out",
-      "server": "5.161.16.83",
-      "server_port": 443,
-      "uuid": "d2147855-9cea-445e-9e04-16e29f5cdbdb",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.oracle.com",
-        "reality": {
-          "enabled": true,
-          "public_key": "LnZaCOjY8aYSxSHKUiXzZ7gOZPbl4QqDFsJ9KELcQC4",
-          "short_id": "bec997b2f7"
-        },
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "spotify-out",
-      "server": "143.246.138.123",
-      "server_port": 443,
-      "uuid": "6203df6c-58ef-4cc6-af5a-7e293057fb48",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.ubuntu.com",
-        "reality": {
-          "enabled": true,
-          "public_key": "Paj_MAQXUwvQseElftM9WGuDef-EUbRkZPsPzzHsI2c",
-          "short_id": "0b470b3f4abe9ca2"
-        },
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "spotify-out",
-      "server": "140.174.186.5",
-      "server_port": 443,
-      "uuid": "80183e62-bbbf-44bc-bf61-b668f0e4bbb4",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.cloudflare.com",
-        "reality": {
-          "enabled": true,
-          "public_key": "q02Pca5OGdTkcpCAKds1EjHX49pnnDABufY5vbdRJ2U",
-          "short_id": "f26d7bf37d722479"
-        },
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "spotify-out",
-      "server": "154.40.137.87",
-      "server_port": 443,
-      "uuid": "48b0e993-c3a4-4f7e-a771-36c64095fb0e",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.apple.com",
-        "reality": {
-          "enabled": true,
-          "public_key": "6f45-R8BVMbqU6BUjTTw-edUuD-Ec3IFVu9jlL-f-ng",
-          "short_id": "93923204863bd5bd"
-        },
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "spotify-out",
-      "server": "207.244.243.12",
-      "server_port": 443,
-      "uuid": "a33f9fb8-51bb-46d0-8d3a-6b54fdc15943",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.cloudflare.com",
-        "reality": {
-          "enabled": true,
-          "public_key": "7pnL_m6XftDfRH5Lue-2zI1a0XWg-xcQd5F8m5lqChg",
-          "short_id": "d5f348390b201e86"
-        },
-        "utls": {
-          "enabled": true,
-          "fingerprint": "edge"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "spotify-out",
-      "server": "82.148.230.249",
-      "server_port": 443,
-      "uuid": "308e77f3-497c-44e9-bdd7-fef91bde53ac",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.apple.com",
-        "reality": {
-          "enabled": true,
-          "public_key": "zn1jAkO7M5Uxt0efmijQMBlhYEdiWbI-q-r98hn39U8",
-          "short_id": "ae003b493b7cb759"
-        },
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      }
-    },
     {
       "type": "vless",
       "tag": "spotify-out",
@@ -254,37 +46,17 @@
     {
       "type": "vless",
       "tag": "spotify-out",
-      "server": "140.174.60.5",
-      "server_port": 443,
-      "uuid": "1fc77a9a-def5-4dd1-8700-d588f630190a",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.cloudflare.com",
-        "reality": {
-          "enabled": true,
-          "public_key": "yDDYTYtkbUzQX8ednwVfTzTr82b4ZyAumHxXO9rHRRI",
-          "short_id": "203a26ad1f416a64"
-        },
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "spotify-out",
-      "server": "195.123.240.202",
-      "server_port": 443,
-      "uuid": "4bd9a50d-204f-4df6-a8a8-120f4c4d0e61",
+      "server": "15.204.97.216",
+      "server_port": 23576,
+      "uuid": "48ff2b70-e180-582f-8866-d9a2edeed5f5",
       "flow": "xtls-rprx-vision",
       "tls": {
         "enabled": true,
-        "server_name": "www.ubuntu.com",
+        "server_name": "fuck.rkn",
         "reality": {
           "enabled": true,
-          "public_key": "aHhylDmJKn--tWe46ToBKG37oQcAIkK1LEqMUv271ls",
-          "short_id": "b62a206e928f79e5"
+          "public_key": "1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s",
+          "short_id": ""
         },
         "utls": {
           "enabled": true,
@@ -295,83 +67,168 @@
     {
       "type": "vless",
       "tag": "spotify-out",
-      "server": "152.70.58.201",
-      "server_port": 443,
-      "uuid": "8892e34a-339b-4526-b88d-cf68c516231c",
+      "server": "45.43.192.25",
+      "server_port": 52014,
+      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
       "flow": "xtls-rprx-vision",
       "tls": {
         "enabled": true,
-        "server_name": "www.nvidia.com",
+        "server_name": "cloudflare.com",
         "reality": {
           "enabled": true,
-          "public_key": "Hg_ivwbClYmR-SEHdoGgq4yEk6ltbjS5c4yiQRa4_28",
-          "short_id": "52c723e0fad49689"
+          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
+          "short_id": "d4b7e8c1a9f2b3e5"
         },
         "utls": {
           "enabled": true,
-          "fingerprint": "chrome"
+          "fingerprint": "random"
         }
       }
     },
     {
       "type": "vless",
       "tag": "spotify-out",
-      "server": "109.176.202.7",
-      "server_port": 443,
-      "uuid": "7f116341-0109-4266-875b-828176e74040",
+      "server": "169.197.142.122",
+      "server_port": 52014,
+      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
       "flow": "xtls-rprx-vision",
       "tls": {
         "enabled": true,
-        "server_name": "id-nl-01.mintrocket.org",
+        "server_name": "cloudflare.com",
         "reality": {
           "enabled": true,
-          "public_key": "XU7da9vkBex4TUPo1d-ctFY_N6zouBiCRnbnUK82i3Q",
-          "short_id": "fee1f986a72444db"
+          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
+          "short_id": "d4b7e8c1a9f2b3e5"
         },
         "utls": {
           "enabled": true,
-          "fingerprint": "chrome"
+          "fingerprint": "random"
         }
       }
     },
     {
       "type": "vless",
       "tag": "spotify-out",
-      "server": "162.35.101.177",
-      "server_port": 443,
-      "uuid": "cda0862a-0f87-4be9-8ed8-1d0c9e382839",
-      "tls": {
-        "enabled": true,
-        "server_name": "04535dt.us8.h1clayd.click",
-        "reality": {
-          "enabled": true,
-          "public_key": "UoS8qZ74hP_ECcncCz55lzvlcVss3R7VA0WYZE0YQCY",
-          "short_id": "ba2a3dce62b99092"
-        },
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "spotify-out",
-      "server": "652d3et.ee5.h1clayd.shop",
-      "server_port": 443,
-      "uuid": "2fdf0aa3-2133-471b-a20e-c1abcf3fee74",
+      "server": "45.43.192.70",
+      "server_port": 52014,
+      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
       "flow": "xtls-rprx-vision",
       "tls": {
         "enabled": true,
-        "server_name": "652d3et.ee5.h1clayd.shop",
+        "server_name": "cloudflare.com",
         "reality": {
           "enabled": true,
-          "public_key": "O8AF53e8IMV5TKnIzohgInkW5CD0bRCQnyXhmZUiJyk",
-          "short_id": "4d74686c4207cc92"
+          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
+          "short_id": "d4b7e8c1a9f2b3e5"
         },
         "utls": {
           "enabled": true,
-          "fingerprint": "firefox"
+          "fingerprint": "random"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "spotify-out",
+      "server": "176.126.194.25",
+      "server_port": 52014,
+      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "cloudflare.com",
+        "reality": {
+          "enabled": true,
+          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
+          "short_id": "d4b7e8c1a9f2b3e5"
+        },
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "spotify-out",
+      "server": "45.43.192.79",
+      "server_port": 52014,
+      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "cloudflare.com",
+        "reality": {
+          "enabled": true,
+          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
+          "short_id": "d4b7e8c1a9f2b3e5"
+        },
+        "utls": {
+          "enabled": true,
+          "fingerprint": "random"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "spotify-out",
+      "server": "45.43.192.52",
+      "server_port": 52014,
+      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "cloudflare.com",
+        "reality": {
+          "enabled": true,
+          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
+          "short_id": "d4b7e8c1a9f2b3e5"
+        },
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "spotify-out",
+      "server": "62.210.91.10",
+      "server_port": 23576,
+      "uuid": "48ff2b70-e180-582f-8866-d9a2edeed5f5",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "fuck.rkn",
+        "reality": {
+          "enabled": true,
+          "public_key": "1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s",
+          "short_id": "01"
+        },
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "spotify-out",
+      "server": "154.47.19.44",
+      "server_port": 52014,
+      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "cloudflare.com",
+        "reality": {
+          "enabled": true,
+          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
+          "short_id": "d4b7e8c1a9f2b3e5"
+        },
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
         }
       }
     },
@@ -399,21 +256,21 @@
     {
       "type": "vless",
       "tag": "spotify-out",
-      "server": "47.253.226.114",
+      "server": "652d3et.ee5.h1clayd.shop",
       "server_port": 443,
-      "uuid": "055a1ce8-2a16-4a0d-a2c2-22826c9b2413",
+      "uuid": "2fdf0aa3-2133-471b-a20e-c1abcf3fee74",
       "flow": "xtls-rprx-vision",
       "tls": {
         "enabled": true,
-        "server_name": "www.cloudflare.com",
+        "server_name": "652d3et.ee5.h1clayd.shop",
         "reality": {
           "enabled": true,
-          "public_key": "Svl81isn16RPAFnjtmYw7A6TPnsEPLHuYYaJht65Rzc",
-          "short_id": ""
+          "public_key": "O8AF53e8IMV5TKnIzohgInkW5CD0bRCQnyXhmZUiJyk",
+          "short_id": "4d74686c4207cc92"
         },
         "utls": {
           "enabled": true,
-          "fingerprint": "chrome"
+          "fingerprint": "firefox"
         }
       }
     },
@@ -441,25 +298,21 @@
     {
       "type": "vless",
       "tag": "spotify-out",
-      "server": "144.31.217.127",
+      "server": "109.66.98.170",
       "server_port": 443,
-      "uuid": "44674be3-f15e-4be9-9f87-4e9b3ded106f",
+      "uuid": "d667b167-9fb1-46b9-a1fc-0893028bc8da",
       "tls": {
         "enabled": true,
-        "server_name": "neaf2fd.meshstatic.uk",
+        "server_name": "6bab49t.pl4.fernpath.top",
         "reality": {
           "enabled": true,
-          "public_key": "0i_3nil6CswXhfaGCDcvTnpazWsXt6g3odPoMnIbcRs",
-          "short_id": "963e48fffa28d49f"
+          "public_key": "pEyJlQvRSBJYTJDa04wUUE2lxhaQ-RS-tsjKCw8Jjl8",
+          "short_id": "3fa7061ba75a8305"
         },
         "utls": {
           "enabled": true,
-          "fingerprint": "randomized"
+          "fingerprint": "firefox"
         }
-      },
-      "transport": {
-        "type": "grpc",
-        "service_name": "e5a7bdb1f8ee"
       }
     },
     {
@@ -476,6 +329,48 @@
           "enabled": true,
           "public_key": "KkO9v1GnvPrIhMau4fbLOUyoEMZotKc-aMMWdEwm92A",
           "short_id": "c8007283f78bbe89"
+        },
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "spotify-out",
+      "server": "217.217.250.170",
+      "server_port": 443,
+      "uuid": "0fcaa241-ef61-41a2-89b8-55e8e668ead8",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.ubuntu.com",
+        "reality": {
+          "enabled": true,
+          "public_key": "wzyuVMzVnJzVqc-3JTjMNq_Rzpr4HnOTQmPofxuM_Ro",
+          "short_id": "79ce32eef8138ae8"
+        },
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "spotify-out",
+      "server": "209.92.170.222",
+      "server_port": 443,
+      "uuid": "ed7aa612-07d5-42e6-b578-c229aac1585c",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.ubuntu.com",
+        "reality": {
+          "enabled": true,
+          "public_key": "IgIq-0KkR6frFUiwmOdNtRO0lj-BcOmhk_TN2Cj9qVw",
+          "short_id": "5bd51b0f5942e2ed"
         },
         "utls": {
           "enabled": true,
@@ -510,128 +405,21 @@
     {
       "type": "vless",
       "tag": "spotify-out",
-      "server": "130.94.57.31",
+      "server": "103.27.202.82",
       "server_port": 443,
-      "uuid": "418e46e0-288d-46d2-9d81-fcc8474ab52c",
+      "uuid": "b44f9be6-c8e0-4cc9-8d5e-b63976d16e22",
       "flow": "xtls-rprx-vision",
       "tls": {
         "enabled": true,
         "server_name": "www.ubuntu.com",
         "reality": {
           "enabled": true,
-          "public_key": "c3LqBd6Y42puabvL9Q3IPxGSwhxUke-Mmn9VqlN3ZSc",
-          "short_id": "e268aaad66c7383e"
+          "public_key": "TIr-8ozyw0MyUFRLDa24E7suZGRpATO3wLyHcH-avEw",
+          "short_id": "4cb9141a44121f49"
         },
         "utls": {
           "enabled": true,
           "fingerprint": "chrome"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "spotify-out",
-      "server": "209.92.170.222",
-      "server_port": 443,
-      "uuid": "ed7aa612-07d5-42e6-b578-c229aac1585c",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.ubuntu.com",
-        "reality": {
-          "enabled": true,
-          "public_key": "IgIq-0KkR6frFUiwmOdNtRO0lj-BcOmhk_TN2Cj9qVw",
-          "short_id": "5bd51b0f5942e2ed"
-        },
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "spotify-out",
-      "server": "180.131.145.30",
-      "server_port": 443,
-      "uuid": "53bda1a6-82d2-44e1-a1fe-47b9065e96bc",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.cloudflare.com",
-        "reality": {
-          "enabled": true,
-          "public_key": "Pq9IZOCAjF_TuwdqVoGTr0pbZkCsMdhLoFb7P0PtjS4",
-          "short_id": "1357c0a9ac12743a"
-        },
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "spotify-out",
-      "server": "217.217.250.170",
-      "server_port": 443,
-      "uuid": "0fcaa241-ef61-41a2-89b8-55e8e668ead8",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.ubuntu.com",
-        "reality": {
-          "enabled": true,
-          "public_key": "wzyuVMzVnJzVqc-3JTjMNq_Rzpr4HnOTQmPofxuM_Ro",
-          "short_id": "79ce32eef8138ae8"
-        },
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "spotify-out",
-      "server": "13.141.37.239",
-      "server_port": 443,
-      "uuid": "cda0862a-0f87-4be9-8ed8-1d0c9e382839",
-      "tls": {
-        "enabled": true,
-        "server_name": "717252g.nl8.h1clayd.click",
-        "reality": {
-          "enabled": true,
-          "public_key": "PD8Jdlg3xB9QY--jwQjp8PFPzCS8-Oryw6-HWBcHMFU",
-          "short_id": "d3bd772514c87d28"
-        },
-        "utls": {
-          "enabled": true,
-          "fingerprint": "ios"
-        }
-      },
-      "transport": {
-        "type": "grpc",
-        "service_name": "204adda7e3da"
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "spotify-out",
-      "server": "109.66.98.170",
-      "server_port": 443,
-      "uuid": "d667b167-9fb1-46b9-a1fc-0893028bc8da",
-      "tls": {
-        "enabled": true,
-        "server_name": "6bab49t.pl4.fernpath.top",
-        "reality": {
-          "enabled": true,
-          "public_key": "pEyJlQvRSBJYTJDa04wUUE2lxhaQ-RS-tsjKCw8Jjl8",
-          "short_id": "3fa7061ba75a8305"
-        },
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
         }
       }
     }
