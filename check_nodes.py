@@ -1,6 +1,5 @@
 import base64
 from concurrent.futures import ThreadPoolExecutor
-from itertools import zip_longest
 import json
 import subprocess
 import time
@@ -12,9 +11,6 @@ HOST = "raw." + "github" + "usercontent.com"
 
 SOURCES = [
     PROTO + HOST + "/" + "/".join(["igareck", "vpn-configs-for-russia", "main", "WHITE-CIDR-RU-checked.txt"]),
-    PROTO + HOST + "/" + "/".join(["0xRadikal", "Free-v2ray-Configs", "main", "verified", "singbox.json"]),
-    PROTO + HOST + "/" + "/".join(["zieng2", "wl", "main", "vless.txt"]),
-    PROTO + HOST + "/" + "/".join(["igareck", "vpn-configs-for-russia", "main", "BLACK_VLESS_RUS.txt"]),
 ]
 
 TEST_URL = PROTO + "open." + "spotify." + "com"
@@ -61,48 +57,28 @@ def parse_vless_uri(uri):
         return None
 
 def fetch_reality_nodes():
-    per_source = []
+    nodes = []
     seen = set()
     for url in SOURCES:
-        bucket = []
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             with urllib.request.urlopen(req, timeout=15) as resp:
                 raw_text = resp.read().decode("utf-8", errors="ignore").strip()
-            if url.endswith(".json"):
-                data = json.loads(raw_text)
-                for out in data.get("outbounds", []):
-                    if out.get("type") == "vless" and out.get("tls", {}).get("reality", {}).get("enabled"):
-                        sni = (out.get("tls", {}).get("server_name") or "").lower()
-                        if sni and not sni.endswith(BAD_SNI_SUFFIXES):
-                            key = (out.get("server"), out.get("server_port"), out.get("uuid"))
-                            if key not in seen:
-                                seen.add(key)
-                                out["tag"] = "spotify-out"
-                                bucket.append(out)
-            else:
-                if "://" not in raw_text:
-                    try:
-                        raw_text = base64.b64decode(raw_text).decode("utf-8", errors="ignore")
-                    except Exception:
-                        pass
-                for line in raw_text.splitlines():
-                    node = parse_vless_uri(line.strip())
-                    if node:
-                        key = (node["server"], node["server_port"], node["uuid"])
-                        if key not in seen:
-                            seen.add(key)
-                            bucket.append(node)
+            if "://" not in raw_text:
+                try:
+                    raw_text = base64.b64decode(raw_text).decode("utf-8", errors="ignore")
+                except Exception:
+                    pass
+            for line in raw_text.splitlines():
+                node = parse_vless_uri(line.strip())
+                if node:
+                    key = (node["server"], node["server_port"], node["uuid"])
+                    if key not in seen:
+                        seen.add(key)
+                        nodes.append(node)
         except Exception as e:
             print(f"Skip source {url}: {e}")
-        per_source.append(bucket[:80])
-
-    mixed = []
-    for group in zip_longest(*per_source):
-        for item in group:
-            if item is not None:
-                mixed.append(item)
-    return mixed
+    return nodes
 
 def test_worker(args):
     idx, node = args
@@ -147,8 +123,8 @@ def test_worker(args):
     return None
 
 def main():
-    nodes = fetch_reality_nodes()[:240]
-    print(f"Testing {len(nodes)} mixed Reality nodes for Spotify + ChatGPT...")
+    nodes = fetch_reality_nodes()[:150]
+    print(f"Testing {len(nodes)} WHITE-CIDR-RU nodes for Spotify + ChatGPT...")
     good = []
     with ThreadPoolExecutor(max_workers=12) as pool:
         for res in pool.map(test_worker, enumerate(nodes)):
@@ -164,7 +140,7 @@ def main():
     }
     with open("spotify_nodes.json", "w") as f:
         json.dump(out_data, f, indent=2)
-    print(f"Saved {len(good)} top nodes to spotify_nodes.json")
+    print(f"Saved {len(good)} clean RU-accessible nodes to spotify_nodes.json")
 
 if __name__ == "__main__":
     main()
