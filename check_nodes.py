@@ -1,6 +1,7 @@
 import base64
 from concurrent.futures import ThreadPoolExecutor
 import json
+import re
 import subprocess
 import time
 import urllib.parse
@@ -16,6 +17,7 @@ SOURCES = [
 TEST_URL = PROTO + "open." + "spotify." + "com"
 AI_URL = PROTO + "chat" + "gpt." + "com"
 BAD_SNI_SUFFIXES = (".ir", ".cn", ".ru")
+IPV4_RE = re.compile(r"^\d+\.\d+\.\d+\.\d+$")
 
 def parse_vless_uri(uri):
     try:
@@ -23,9 +25,9 @@ def parse_vless_uri(uri):
             return None
         parsed = urllib.parse.urlparse(uri)
         uuid = parsed.username
-        server = parsed.hostname
+        server = parsed.hostname or ""
         port = parsed.port or 443
-        if not uuid or not server or server in ("0.0.0.0", "127.0.0.1"):
+        if not uuid or not IPV4_RE.match(server) or server in ("0.0.0.0", "127.0.0.1"):
             return None
         qs = urllib.parse.parse_qs(parsed.query)
         sec = qs.get("security", [""])[0]
@@ -150,8 +152,8 @@ def test_worker(args):
     return None
 
 def main():
-    nodes = fetch_nodes()[:200]
-    print(f"Testing {len(nodes)} BLACK_VLESS_RUS nodes (Reality + TLS/WS/gRPC) for Spotify + ChatGPT...")
+    nodes = fetch_nodes()[:250]
+    print(f"Testing {len(nodes)} direct-IP BLACK_VLESS_RUS nodes for Spotify + ChatGPT...")
     good = []
     with ThreadPoolExecutor(max_workers=12) as pool:
         for res in pool.map(test_worker, enumerate(nodes)):
@@ -167,7 +169,7 @@ def main():
     }
     with open("spotify_nodes.json", "w") as f:
         json.dump(out_data, f, indent=2)
-    print(f"Saved {len(good)} top nodes to spotify_nodes.json")
+    print(f"Saved {len(good)} top direct-IP nodes to spotify_nodes.json")
 
 if __name__ == "__main__":
     main()
