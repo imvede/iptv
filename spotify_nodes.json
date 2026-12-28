@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-28 10:45:44 UTC",
+  "updated_at": "2026-12-28 12:45:25 UTC",
   "nodes": [
     {
       "type": "vless",
       "tag": "spotify-out",
-      "server": "151.101.193.242",
+      "server": "151.101.129.242",
       "server_port": 443,
-      "uuid": "4612b62d-3bc7-4a12-9957-eda9797ddee6",
+      "uuid": "0259b0b9-c954-4de2-988e-a5877b2cd6e5",
       "tls": {
         "enabled": true,
-        "server_name": "barbered-mattocks.video-streams.org",
+        "server_name": "adheres-scruple.quick-cdn.net",
         "utls": {
           "enabled": true,
           "fingerprint": "firefox"
@@ -19,7 +19,7 @@
         "type": "ws",
         "path": "/ws",
         "headers": {
-          "Host": "barbered-mattocks.video-streams.org"
+          "Host": "adheres-scruple.quick-cdn.net"
         }
       }
     },
@@ -50,51 +50,7 @@
       "tag": "spotify-out",
       "server": "151.101.129.242",
       "server_port": 443,
-      "uuid": "0259b0b9-c954-4de2-988e-a5877b2cd6e5",
-      "tls": {
-        "enabled": true,
-        "server_name": "adheres-scruple.quick-cdn.net",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/ws",
-        "headers": {
-          "Host": "adheres-scruple.quick-cdn.net"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "spotify-out",
-      "server": "151.101.65.242",
-      "server_port": 443,
-      "uuid": "51a8d623-0d6d-4018-82f4-84b76d5bd015",
-      "tls": {
-        "enabled": true,
-        "server_name": "adheres-scruple.quick-cdn.net",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/ws",
-        "headers": {
-          "Host": "adheres-scruple.quick-cdn.net"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "spotify-out",
-      "server": "151.101.65.242",
-      "server_port": 443,
-      "uuid": "57a8ea50-1a8d-4e9f-b6e8-e991a9914a8a",
+      "uuid": "3d5f6543-8d96-4e94-b0dc-0a4bc7c3b363",
       "tls": {
         "enabled": true,
         "server_name": "ghosts-spasm.quick-cdn.net",
@@ -108,6 +64,50 @@
         "path": "/ws",
         "headers": {
           "Host": "ghosts-spasm.quick-cdn.net"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "spotify-out",
+      "server": "151.101.193.242",
+      "server_port": 443,
+      "uuid": "33e18914-c072-4d57-899b-ec37f08e5529",
+      "tls": {
+        "enabled": true,
+        "server_name": "barbered-mattocks.video-streams.org",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/ws",
+        "headers": {
+          "Host": "barbered-mattocks.video-streams.org"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "spotify-out",
+      "server": "151.101.193.242",
+      "server_port": 443,
+      "uuid": "4612b62d-3bc7-4a12-9957-eda9797ddee6",
+      "tls": {
+        "enabled": true,
+        "server_name": "barbered-mattocks.video-streams.org",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/ws",
+        "headers": {
+          "Host": "barbered-mattocks.video-streams.org"
         }
       }
     },
@@ -136,15 +136,81 @@
     {
       "type": "vless",
       "tag": "spotify-out",
-      "server": "151.101.129.242",
+      "server": "151.101.193.242",
       "server_port": 443,
-      "uuid": "1b3837df-41d5-4740-8a36-467ea03adfc3",
+      "uuid": "5f7fec97-0286-416a-8b78-1404ec5ba812",
+      "tls": {
+        "enabled": true,
+        "server_name": "barbered-mattocks.video-streams.org",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/ws",
+        "headers": {
+          "Host": "barbered-mattocks.video-streams.org"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "spotify-out",
+      "server": "151.101.193.242",
+      "server_port": 443,
+      "uuid": "51a8d623-0d6d-4018-82f4-84b76d5bd015",
       "tls": {
         "enabled": true,
         "server_name": "adheres-scruple.quick-cdn.net",
         "utls": {
           "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/ws",
+        "headers": {
+          "Host": "adheres-scruple.quick-cdn.net"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "spotify-out",
+      "server": "151.101.41.242",
+      "server_port": 443,
+      "uuid": "11e6c528-434f-4b15-83b3-40a46237ea13",
+      "tls": {
+        "enabled": true,
+        "server_name": "ghosts-spasm.quick-cdn.net",
+        "utls": {
+          "enabled": true,
           "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/ws",
+        "headers": {
+          "Host": "ghosts-spasm.quick-cdn.net"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "spotify-out",
+      "server": "151.101.65.242",
+      "server_port": 443,
+      "uuid": "51a8d623-0d6d-4018-82f4-84b76d5bd015",
+      "tls": {
+        "enabled": true,
+        "server_name": "adheres-scruple.quick-cdn.net",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
         }
       },
       "transport": {
@@ -160,13 +226,101 @@
       "tag": "spotify-out",
       "server": "151.101.1.242",
       "server_port": 443,
-      "uuid": "0d03e44f-f60f-41b6-8ad7-13445af164fd",
+      "uuid": "63fcd1af-02c5-4048-bc03-def26ebe949a",
+      "tls": {
+        "enabled": true,
+        "server_name": "piracy-android.video-streams.org",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/ws",
+        "headers": {
+          "Host": "piracy-android.video-streams.org"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "spotify-out",
+      "server": "140.248.149.242",
+      "server_port": 443,
+      "uuid": "7d7c2c1a-5220-431e-afb0-3b588baffb83",
+      "tls": {
+        "enabled": true,
+        "server_name": "grimness-backlogs.cdn-content.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/ws",
+        "headers": {
+          "Host": "grimness-backlogs.cdn-content.com"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "spotify-out",
+      "server": "151.101.73.242",
+      "server_port": 443,
+      "uuid": "7d7c2c1a-5220-431e-afb0-3b588baffb83",
+      "tls": {
+        "enabled": true,
+        "server_name": "grimness-backlogs.cdn-content.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/ws",
+        "headers": {
+          "Host": "grimness-backlogs.cdn-content.com"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "spotify-out",
+      "server": "151.101.1.242",
+      "server_port": 443,
+      "uuid": "484d6ef7-e018-4ca3-bb9d-ce05f47f4c7a",
+      "tls": {
+        "enabled": true,
+        "server_name": "barbered-mattocks.video-streams.org",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/ws",
+        "headers": {
+          "Host": "barbered-mattocks.video-streams.org"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "spotify-out",
+      "server": "151.101.65.242",
+      "server_port": 443,
+      "uuid": "7313aaa5-a2e0-4072-a699-34e73d68e288",
       "tls": {
         "enabled": true,
         "server_name": "minimize-evenness.cdn-content.com",
         "utls": {
           "enabled": true,
-          "fingerprint": "chrome"
+          "fingerprint": "firefox"
         }
       },
       "transport": {
@@ -182,29 +336,7 @@
       "tag": "spotify-out",
       "server": "151.101.1.242",
       "server_port": 443,
-      "uuid": "1b3837df-41d5-4740-8a36-467ea03adfc3",
-      "tls": {
-        "enabled": true,
-        "server_name": "adheres-scruple.quick-cdn.net",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/ws",
-        "headers": {
-          "Host": "adheres-scruple.quick-cdn.net"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "spotify-out",
-      "server": "151.101.193.242",
-      "server_port": 443,
-      "uuid": "33e18914-c072-4d57-899b-ec37f08e5529",
+      "uuid": "172f27e4-ba6f-4744-a0eb-7bf15e89ae6c",
       "tls": {
         "enabled": true,
         "server_name": "barbered-mattocks.video-streams.org",
@@ -248,6 +380,71 @@
       "tag": "spotify-out",
       "server": "151.101.1.242",
       "server_port": 443,
+      "uuid": "0d03e44f-f60f-41b6-8ad7-13445af164fd",
+      "tls": {
+        "enabled": true,
+        "server_name": "minimize-evenness.cdn-content.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/ws",
+        "headers": {
+          "Host": "minimize-evenness.cdn-content.com"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "spotify-out",
+      "server": "109.66.98.207",
+      "server_port": 443,
+      "uuid": "55bd4521-3f45-4749-9855-6f37d0140984",
+      "tls": {
+        "enabled": true,
+        "server_name": "c739cet.pl6.hopnode.icu",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "random"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "KacNsEOTNhsYhKkrscOSYyaMTpauvoIgUUx9KKDS-GI",
+          "short_id": "4fe1be6dc5eb3a59"
+        }
+      },
+      "flow": "xtls-rprx-vision"
+    },
+    {
+      "type": "vless",
+      "tag": "spotify-out",
+      "server": "146.75.117.242",
+      "server_port": 443,
+      "uuid": "752a488f-1ac3-47d0-9165-6d80f1fc4b08",
+      "tls": {
+        "enabled": true,
+        "server_name": "piracy-android.video-streams.org",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/ws",
+        "headers": {
+          "Host": "piracy-android.video-streams.org"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "spotify-out",
+      "server": "146.75.117.242",
+      "server_port": 443,
       "uuid": "484d6ef7-e018-4ca3-bb9d-ce05f47f4c7a",
       "tls": {
         "enabled": true,
@@ -268,53 +465,9 @@
     {
       "type": "vless",
       "tag": "spotify-out",
-      "server": "151.101.193.242",
+      "server": "146.75.117.242",
       "server_port": 443,
-      "uuid": "51a8d623-0d6d-4018-82f4-84b76d5bd015",
-      "tls": {
-        "enabled": true,
-        "server_name": "adheres-scruple.quick-cdn.net",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/ws",
-        "headers": {
-          "Host": "adheres-scruple.quick-cdn.net"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "spotify-out",
-      "server": "151.101.193.242",
-      "server_port": 443,
-      "uuid": "1b3837df-41d5-4740-8a36-467ea03adfc3",
-      "tls": {
-        "enabled": true,
-        "server_name": "adheres-scruple.quick-cdn.net",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/ws",
-        "headers": {
-          "Host": "adheres-scruple.quick-cdn.net"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "spotify-out",
-      "server": "151.101.1.242",
-      "server_port": 443,
-      "uuid": "172f27e4-ba6f-4744-a0eb-7bf15e89ae6c",
+      "uuid": "4612b62d-3bc7-4a12-9957-eda9797ddee6",
       "tls": {
         "enabled": true,
         "server_name": "barbered-mattocks.video-streams.org",
@@ -328,69 +481,6 @@
         "path": "/ws",
         "headers": {
           "Host": "barbered-mattocks.video-streams.org"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "spotify-out",
-      "server": "151.101.129.242",
-      "server_port": 443,
-      "uuid": "3d5f6543-8d96-4e94-b0dc-0a4bc7c3b363",
-      "tls": {
-        "enabled": true,
-        "server_name": "ghosts-spasm.quick-cdn.net",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/ws",
-        "headers": {
-          "Host": "ghosts-spasm.quick-cdn.net"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "spotify-out",
-      "server": "48.102.39.196",
-      "server_port": 443,
-      "uuid": "4dbe2724-a511-45bc-828f-3f5d0b6e3600",
-      "tls": {
-        "enabled": true,
-        "server_name": "app2.rooni.dev",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        }
-      },
-      "transport": {
-        "type": "grpc",
-        "service_name": "api.v2.EdgeTransport"
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "spotify-out",
-      "server": "151.101.41.242",
-      "server_port": 443,
-      "uuid": "11e6c528-434f-4b15-83b3-40a46237ea13",
-      "tls": {
-        "enabled": true,
-        "server_name": "ghosts-spasm.quick-cdn.net",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/ws",
-        "headers": {
-          "Host": "ghosts-spasm.quick-cdn.net"
         }
       }
     },
@@ -421,29 +511,7 @@
       "tag": "spotify-out",
       "server": "146.75.117.242",
       "server_port": 443,
-      "uuid": "57125715-05a3-4ece-9943-2b22b37582dd",
-      "tls": {
-        "enabled": true,
-        "server_name": "barbered-mattocks.video-streams.org",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/ws",
-        "headers": {
-          "Host": "barbered-mattocks.video-streams.org"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "spotify-out",
-      "server": "146.75.117.242",
-      "server_port": 443,
-      "uuid": "484d6ef7-e018-4ca3-bb9d-ce05f47f4c7a",
+      "uuid": "7c99688e-18c6-41a8-94bd-8ecdb22ceb4d",
       "tls": {
         "enabled": true,
         "server_name": "barbered-mattocks.video-streams.org",
@@ -479,71 +547,6 @@
         "path": "/ws",
         "headers": {
           "Host": "adheres-scruple.quick-cdn.net"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "spotify-out",
-      "server": "146.75.117.242",
-      "server_port": 443,
-      "uuid": "4612b62d-3bc7-4a12-9957-eda9797ddee6",
-      "tls": {
-        "enabled": true,
-        "server_name": "barbered-mattocks.video-streams.org",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/ws",
-        "headers": {
-          "Host": "barbered-mattocks.video-streams.org"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "spotify-out",
-      "server": "109.66.98.207",
-      "server_port": 443,
-      "uuid": "55bd4521-3f45-4749-9855-6f37d0140984",
-      "tls": {
-        "enabled": true,
-        "server_name": "c739cet.pl6.hopnode.icu",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "random"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "KacNsEOTNhsYhKkrscOSYyaMTpauvoIgUUx9KKDS-GI",
-          "short_id": "4fe1be6dc5eb3a59"
-        }
-      },
-      "flow": "xtls-rprx-vision"
-    },
-    {
-      "type": "vless",
-      "tag": "spotify-out",
-      "server": "104.21.0.87",
-      "server_port": 443,
-      "uuid": "4e4f1f70-5e56-4a76-bb9d-db087f4690c4",
-      "tls": {
-        "enabled": true,
-        "server_name": "jp3.yohototo.top",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/tyxyws",
-        "headers": {
-          "Host": "jp3.yohototo.top"
         }
       }
     }
