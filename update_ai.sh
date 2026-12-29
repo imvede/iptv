@@ -16,7 +16,7 @@ wget -qO /tmp/ai_rad.json "https://${H1}${H2}/0xRadikal/Free-v2ray-Configs/main/
 
 i=2
 while [ $i -le 80 ]; do
-    NODE=$(jsonfilter -i /tmp/ai_rad.json -e "@.outbounds[$i]" 2>/dev/null | sed 's/"tag": *"[^"]*"/"tag": "ai-out"/; s/^{/{"detour":"warp",/')
+    NODE=$(jsonfilter -i /tmp/ai_rad.json -e "@.outbounds[$i]" 2>/dev/null | sed 's/"tag": *"[^"]*"/"tag": "ai-out"/; s/^{/{"detour":"warp","routing_mark":2097152,/')
     i=$((i + 1))
     echo "$NODE" | grep -q '"reality"' || continue
     SRV=$(echo "$NODE" | jsonfilter -e "@.server")
@@ -28,9 +28,9 @@ while [ $i -le 80 ]; do
   "inbounds": [{"type": "socks", "listen": "127.0.0.1", "listen_port": 8092}],
   "outbounds": [
     ${NODE},
-    {"type": "socks", "tag": "warp", "server": "127.0.0.1", "server_port": 8086}
+    {"type": "socks", "tag": "warp", "server": "127.0.0.1", "server_port": 8086, "routing_mark": 2097152}
   ],
-  "route": {"final": "ai-out"}
+  "route": {"default_mark": 2097152, "final": "ai-out"}
 }
 JSON
     sing-box-full check -c /tmp/test_ai.json >/dev/null 2>&1 || continue
