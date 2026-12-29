@@ -1,10 +1,54 @@
 {
-  "updated_at": "2026-12-29 16:55:13 UTC",
+  "updated_at": "2026-12-29 18:40:12 UTC",
   "nodes": [
     {
       "type": "vless",
       "tag": "spotify-out",
-      "server": "104.17.101.44",
+      "server": "104.17.212.236",
+      "server_port": 443,
+      "uuid": "41e54103-6c7e-44b3-86f1-5b052e09c312",
+      "tls": {
+        "enabled": true,
+        "server_name": "baipiao-ddz.pages.dev",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/?ed=2048",
+        "headers": {
+          "Host": "baipiao-ddz.pages.dev"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "spotify-out",
+      "server": "104.19.190.154",
+      "server_port": 443,
+      "uuid": "41e54103-6c7e-44b3-86f1-5b052e09c312",
+      "tls": {
+        "enabled": true,
+        "server_name": "baipiao-ddz.pages.dev",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/?ed=2048fp=chrome",
+        "headers": {
+          "Host": "baipiao-ddz.pages.dev"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "spotify-out",
+      "server": "172.67.247.113",
       "server_port": 443,
       "uuid": "41e54103-6c7e-44b3-86f1-5b052e09c312",
       "tls": {
@@ -48,51 +92,7 @@
     {
       "type": "vless",
       "tag": "spotify-out",
-      "server": "104.17.144.67",
-      "server_port": 443,
-      "uuid": "41e54103-6c7e-44b3-86f1-5b052e09c312",
-      "tls": {
-        "enabled": true,
-        "server_name": "baipiao-ddz.pages.dev",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/?ed=2048fp=chrome",
-        "headers": {
-          "Host": "baipiao-ddz.pages.dev"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "spotify-out",
-      "server": "104.19.190.154",
-      "server_port": 443,
-      "uuid": "41e54103-6c7e-44b3-86f1-5b052e09c312",
-      "tls": {
-        "enabled": true,
-        "server_name": "baipiao-ddz.pages.dev",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/?ed=2048fp=chrome",
-        "headers": {
-          "Host": "baipiao-ddz.pages.dev"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "spotify-out",
-      "server": "104.21.222.145",
+      "server": "104.17.101.44",
       "server_port": 443,
       "uuid": "41e54103-6c7e-44b3-86f1-5b052e09c312",
       "tls": {
@@ -136,7 +136,7 @@
     {
       "type": "vless",
       "tag": "spotify-out",
-      "server": "172.67.247.113",
+      "server": "104.21.222.145",
       "server_port": 443,
       "uuid": "41e54103-6c7e-44b3-86f1-5b052e09c312",
       "tls": {
@@ -158,41 +158,22 @@
     {
       "type": "vless",
       "tag": "spotify-out",
-      "server": "179.236.128.146",
-      "server_port": 8443,
-      "uuid": "305899f9-37a2-42d6-83c9-8ed3520bfb68",
-      "tls": {
-        "enabled": true,
-        "server_name": "cli3032.gb2-dkads.wcloud.su",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        }
-      },
-      "transport": {
-        "type": "grpc",
-        "service_name": "grpc"
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "spotify-out",
-      "server": "104.21.70.228",
+      "server": "104.17.144.67",
       "server_port": 443,
-      "uuid": "4e4f1f70-5e56-4a76-bb9d-db087f4690c4",
+      "uuid": "41e54103-6c7e-44b3-86f1-5b052e09c312",
       "tls": {
         "enabled": true,
-        "server_name": "jp3.yohototo.top",
+        "server_name": "baipiao-ddz.pages.dev",
         "utls": {
           "enabled": true,
-          "fingerprint": "firefox"
+          "fingerprint": "chrome"
         }
       },
       "transport": {
         "type": "ws",
-        "path": "/tyxyws",
+        "path": "/?ed=2048",
         "headers": {
-          "Host": "jp3.yohototo.top"
+          "Host": "baipiao-ddz.pages.dev"
         }
       }
     },
