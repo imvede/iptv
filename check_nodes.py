@@ -11,6 +11,7 @@ PROTO = "https:" + "//"
 HOST = "raw." + "github" + "usercontent.com"
 
 SOURCES = [
+    PROTO + HOST + "/" + "/".join(["0xRadikal", "Free-v2ray-Configs", "main", "verified", "singbox.json"]),
     PROTO + HOST + "/" + "/".join(["igareck", "vpn-configs-for-russia", "main", "BLACK_VLESS_RUS.txt"]),
 ]
 
@@ -18,6 +19,20 @@ TEST_URL = PROTO + "open." + "spotify." + "com"
 AI_URL = PROTO + "chat" + "gpt." + "com"
 BAD_SNI_SUFFIXES = (".ir", ".cn", ".ru")
 IPV4_RE = re.compile(r"^\d+\.\d+\.\d+\.\d+$")
+
+CF_AND_BLOCKED_PREFIXES = (
+    "104.16.", "104.17.", "104.18.", "104.19.", "104.20.", "104.21.",
+    "104.22.", "104.23.", "104.24.", "104.25.", "104.26.", "104.27.",
+    "172.64.", "172.65.", "172.66.", "172.67.", "162.158.", "162.159.", "188.114.",
+    "47.253.", "47.251.", "47.254.", "8.210.", "8.219.",
+)
+
+def is_valid_ip(server):
+    if not server or not IPV4_RE.match(server):
+        return False
+    if server in ("0.0.0.0", "127.0.0.1") or server.startswith(CF_AND_BLOCKED_PREFIXES):
+        return False
+    return True
 
 def parse_vless_uri(uri):
     try:
@@ -27,7 +42,7 @@ def parse_vless_uri(uri):
         uuid = parsed.username
         server = parsed.hostname or ""
         port = parsed.port or 443
-        if not uuid or not IPV4_RE.match(server) or server in ("0.0.0.0", "127.0.0.1"):
+        if not uuid or not is_valid_ip(server):
             return None
         qs = urllib.parse.parse_qs(parsed.query)
         sec = qs.get("security", [""])[0]
@@ -67,17 +82,10 @@ def parse_vless_uri(uri):
         if net == "ws":
             path = urllib.parse.unquote(qs.get("path", ["/"])[0])
             host = qs.get("host", [sni])[0]
-            node["transport"] = {
-                "type": "ws",
-                "path": path,
-                "headers": {"Host": host},
-            }
+            node["transport"] = {"type": "ws", "path": path, "headers": {"Host": host}}
         elif net == "grpc":
             svc = urllib.parse.unquote(qs.get("serviceName", [""])[0])
-            node["transport"] = {
-                "type": "grpc",
-                "service_name": svc,
-            }
+            node["transport"] = {"type": "grpc", "service_name": svc}
         elif net != "tcp":
             return None
 
@@ -93,18 +101,31 @@ def fetch_nodes():
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             with urllib.request.urlopen(req, timeout=15) as resp:
                 raw_text = resp.read().decode("utf-8", errors="ignore").strip()
-            if "://" not in raw_text:
-                try:
-                    raw_text = base64.b64decode(raw_text).decode("utf-8", errors="ignore")
-                except Exception:
-                    pass
-            for line in raw_text.splitlines():
-                node = parse_vless_uri(line.strip())
-                if node:
-                    key = (node["server"], node["server_port"], node["uuid"])
-                    if key not in seen:
-                        seen.add(key)
-                        nodes.append(node)
+            if url.endswith(".json"):
+                data = json.loads(raw_text)
+                for out in data.get("outbounds", []):
+                    if out.get("type") == "vless" and out.get("tls", {}).get("reality", {}).get("enabled"):
+                        srv = out.get("server") or ""
+                        sni = (out.get("tls", {}).get("server_name") or "").lower()
+                        if is_valid_ip(srv) and sni and not sni.endswith(BAD_SNI_SUFFIXES):
+                            key = (srv, out.get("server_port"), out.get("uuid"))
+                            if key not in seen:
+                                seen.add(key)
+                                out["tag"] = "spotify-out"
+                                nodes.append(out)
+            else:
+                if "://" not in raw_text:
+                    try:
+                        raw_text = base64.b64decode(raw_text).decode("utf-8", errors="ignore")
+                    except Exception:
+                        pass
+                for line in raw_text.splitlines():
+                    node = parse_vless_uri(line.strip())
+                    if node:
+                        key = (node["server"], node["server_port"], node["uuid"])
+                        if key not in seen:
+                            seen.add(key)
+                            nodes.append(node)
         except Exception as e:
             print(f"Skip source {url}: {e}")
     return nodes
@@ -139,7 +160,7 @@ def test_worker(args):
                 html = pf.read()
             if "Spotify" in html and "not available in your country" not in html.lower():
                 ai_code = subprocess.check_output(
-                    ["curl", "-s", "-o", "/dev/null", "-w", "%{http_code}", "-m", "4", "-x", f"socks5h://127.0.0.1:{port}", AI_URL],
+                    ["curl", "-s", "-o", "/dev/null", "-w", "%{http_code}", "-m", "5", "-x", f"socks5h://127.0.0.1:{port}", AI_URL],
                     text=True
                 ).strip()
                 if ai_code in ("200", "301", "302", "307"):
@@ -153,7 +174,7 @@ def test_worker(args):
 
 def main():
     nodes = fetch_nodes()[:250]
-    print(f"Testing {len(nodes)} direct-IP BLACK_VLESS_RUS nodes for Spotify + ChatGPT...")
+    print(f"Testing {len(nodes)} non-CF real VPS nodes for Spotify + ChatGPT...")
     good = []
     with ThreadPoolExecutor(max_workers=12) as pool:
         for res in pool.map(test_worker, enumerate(nodes)):
@@ -169,7 +190,7 @@ def main():
     }
     with open("spotify_nodes.json", "w") as f:
         json.dump(out_data, f, indent=2)
-    print(f"Saved {len(good)} top direct-IP nodes to spotify_nodes.json")
+    print(f"Saved {len(good)} top VPS nodes to spotify_nodes.json")
 
 if __name__ == "__main__":
     main()
