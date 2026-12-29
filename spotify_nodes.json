@@ -1,10 +1,98 @@
 {
-  "updated_at": "2026-12-29 12:44:21 UTC",
+  "updated_at": "2026-12-29 14:41:07 UTC",
   "nodes": [
     {
       "type": "vless",
       "tag": "spotify-out",
-      "server": "172.64.145.87",
+      "server": "188.114.99.0",
+      "server_port": 443,
+      "uuid": "41e54103-6c7e-44b3-86f1-5b052e09c312",
+      "tls": {
+        "enabled": true,
+        "server_name": "baipiao-ddz.pages.dev",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/?ed=2048",
+        "headers": {
+          "Host": "baipiao-ddz.pages.dev"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "spotify-out",
+      "server": "104.19.190.154",
+      "server_port": 443,
+      "uuid": "41e54103-6c7e-44b3-86f1-5b052e09c312",
+      "tls": {
+        "enabled": true,
+        "server_name": "baipiao-ddz.pages.dev",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/?ed=2048fp=chrome",
+        "headers": {
+          "Host": "baipiao-ddz.pages.dev"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "spotify-out",
+      "server": "104.17.101.44",
+      "server_port": 443,
+      "uuid": "41e54103-6c7e-44b3-86f1-5b052e09c312",
+      "tls": {
+        "enabled": true,
+        "server_name": "baipiao-ddz.pages.dev",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/?ed=2048",
+        "headers": {
+          "Host": "baipiao-ddz.pages.dev"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "spotify-out",
+      "server": "104.21.222.145",
+      "server_port": 443,
+      "uuid": "41e54103-6c7e-44b3-86f1-5b052e09c312",
+      "tls": {
+        "enabled": true,
+        "server_name": "baipiao-ddz.pages.dev",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/?ed=2048",
+        "headers": {
+          "Host": "baipiao-ddz.pages.dev"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "spotify-out",
+      "server": "172.67.247.113",
       "server_port": 443,
       "uuid": "41e54103-6c7e-44b3-86f1-5b052e09c312",
       "tls": {
@@ -42,71 +130,6 @@
         "path": "/?ed=2048",
         "headers": {
           "Host": "baipiao-ddz.pages.dev"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "spotify-out",
-      "server": "188.114.99.0",
-      "server_port": 443,
-      "uuid": "41e54103-6c7e-44b3-86f1-5b052e09c312",
-      "tls": {
-        "enabled": true,
-        "server_name": "baipiao-ddz.pages.dev",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/?ed=2048",
-        "headers": {
-          "Host": "baipiao-ddz.pages.dev"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "spotify-out",
-      "server": "185.181.165.241",
-      "server_port": 443,
-      "uuid": "c25d0d61-e7e1-4ff5-a93e-ec4096bb190a",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.ubuntu.com",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "8MdrTKtthdvEjsSBAQ1HdLvGbDk6UMEQGHUx-cU6GW4",
-          "short_id": "ba641dc5b89780c3"
-        }
-      },
-      "flow": "xtls-rprx-vision"
-    },
-    {
-      "type": "vless",
-      "tag": "spotify-out",
-      "server": "45.12.19.163",
-      "server_port": 8443,
-      "uuid": "cc762291-9400-426b-893d-c946555e8686",
-      "tls": {
-        "enabled": true,
-        "server_name": "veylr.org",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "android"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/api/v2/events",
-        "headers": {
-          "Host": "veylr.org"
         }
       }
     }
