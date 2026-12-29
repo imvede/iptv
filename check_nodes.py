@@ -11,26 +11,26 @@ PROTO = "https:" + "//"
 HOST = "raw." + "github" + "usercontent.com"
 
 SOURCES = [
-    PROTO + HOST + "/" + "/".join(["0xRadikal", "Free-v2ray-Configs", "main", "verified", "singbox.json"]),
     PROTO + HOST + "/" + "/".join(["igareck", "vpn-configs-for-russia", "main", "BLACK_VLESS_RUS.txt"]),
+    PROTO + HOST + "/" + "/".join(["0xRadikal", "Free-v2ray-Configs", "main", "verified", "singbox.json"]),
 ]
 
 TEST_URL = PROTO + "open." + "spotify." + "com"
 AI_URL = PROTO + "chat" + "gpt." + "com"
+GOOD_PORTS = {443, 8443, 2053, 2083, 2087, 2096}
 BAD_SNI_SUFFIXES = (".ir", ".cn", ".ru")
 IPV4_RE = re.compile(r"^\d+\.\d+\.\d+\.\d+$")
+BLOCKED_PREFIXES = ("47.253.", "47.251.", "47.254.", "8.210.", "8.219.")
 
-CF_AND_BLOCKED_PREFIXES = (
-    "104.16.", "104.17.", "104.18.", "104.19.", "104.20.", "104.21.",
-    "104.22.", "104.23.", "104.24.", "104.25.", "104.26.", "104.27.",
-    "172.64.", "172.65.", "172.66.", "172.67.", "162.158.", "162.159.", "188.114.",
-    "47.253.", "47.251.", "47.254.", "8.210.", "8.219.",
-)
-
-def is_valid_ip(server):
+def is_clean_target(server, port, sni):
     if not server or not IPV4_RE.match(server):
         return False
-    if server in ("0.0.0.0", "127.0.0.1") or server.startswith(CF_AND_BLOCKED_PREFIXES):
+    if server in ("0.0.0.0", "127.0.0.1") or server.startswith(BLOCKED_PREFIXES):
+        return False
+    if port not in GOOD_PORTS:
+        return False
+    sni_low = (sni or "").lower().strip()
+    if "." not in sni_low or sni_low.endswith(BAD_SNI_SUFFIXES):
         return False
     return True
 
@@ -42,15 +42,13 @@ def parse_vless_uri(uri):
         uuid = parsed.username
         server = parsed.hostname or ""
         port = parsed.port or 443
-        if not uuid or not is_valid_ip(server):
-            return None
         qs = urllib.parse.parse_qs(parsed.query)
         sec = qs.get("security", [""])[0]
         net = qs.get("type", ["tcp"])[0]
         sni = qs.get("sni", [""])[0] or qs.get("host", [""])[0]
         fp = qs.get("fp", ["chrome"])[0]
 
-        if sec not in ("reality", "tls") or not sni or sni.lower().endswith(BAD_SNI_SUFFIXES):
+        if not uuid or sec not in ("reality", "tls") or not is_clean_target(server, port, sni):
             return None
 
         tls_obj = {
@@ -106,9 +104,10 @@ def fetch_nodes():
                 for out in data.get("outbounds", []):
                     if out.get("type") == "vless" and out.get("tls", {}).get("reality", {}).get("enabled"):
                         srv = out.get("server") or ""
-                        sni = (out.get("tls", {}).get("server_name") or "").lower()
-                        if is_valid_ip(srv) and sni and not sni.endswith(BAD_SNI_SUFFIXES):
-                            key = (srv, out.get("server_port"), out.get("uuid"))
+                        prt = out.get("server_port") or 0
+                        sni = out.get("tls", {}).get("server_name") or ""
+                        if is_clean_target(srv, prt, sni):
+                            key = (srv, prt, out.get("uuid"))
                             if key not in seen:
                                 seen.add(key)
                                 out["tag"] = "spotify-out"
@@ -174,7 +173,7 @@ def test_worker(args):
 
 def main():
     nodes = fetch_nodes()[:250]
-    print(f"Testing {len(nodes)} non-CF real VPS nodes for Spotify + ChatGPT...")
+    print(f"Testing {len(nodes)} clean-SNI standard-port nodes for Spotify + ChatGPT...")
     good = []
     with ThreadPoolExecutor(max_workers=12) as pool:
         for res in pool.map(test_worker, enumerate(nodes)):
@@ -190,7 +189,7 @@ def main():
     }
     with open("spotify_nodes.json", "w") as f:
         json.dump(out_data, f, indent=2)
-    print(f"Saved {len(good)} top VPS nodes to spotify_nodes.json")
+    print(f"Saved {len(good)} top clean nodes to spotify_nodes.json")
 
 if __name__ == "__main__":
     main()
