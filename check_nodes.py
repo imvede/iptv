@@ -11,22 +11,14 @@ PROTO = "https:" + "//"
 HOST = "raw." + "github" + "usercontent.com"
 
 SOURCES = [
-    PROTO + HOST + "/" + "/".join(["0xRadikal", "Free-v2ray-Configs", "main", "verified", "singbox.json"]),
     PROTO + HOST + "/" + "/".join(["igareck", "vpn-configs-for-russia", "main", "BLACK_VLESS_RUS.txt"]),
 ]
 
 TEST_URL = PROTO + "open." + "spotify." + "com"
-AI_URL = PROTO + "chat" + "gpt." + "com"
 GOOD_PORTS = {443, 8443, 2053, 2083, 2087, 2096}
-BAD_SNI_SUFFIXES = (".ir", ".cn", ".ru", ".pages.dev", ".workers.dev")
+BAD_SNI_SUFFIXES = (".ir", ".cn", ".ru")
 IPV4_RE = re.compile(r"^\d+\.\d+\.\d+\.\d+$")
-
-BLOCKED_PREFIXES = (
-    "104.16.", "104.17.", "104.18.", "104.19.", "104.20.", "104.21.",
-    "104.22.", "104.23.", "104.24.", "104.25.", "104.26.", "104.27.",
-    "172.64.", "172.65.", "172.66.", "172.67.", "162.158.", "162.159.", "188.114.",
-    "47.253.", "47.251.", "47.254.", "8.210.", "8.219.",
-)
+BLOCKED_PREFIXES = ("47.253.", "47.251.", "47.254.", "8.210.", "8.219.")
 
 def is_clean_target(server, port, sni):
     if not server or not IPV4_RE.match(server):
@@ -105,32 +97,18 @@ def fetch_nodes():
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             with urllib.request.urlopen(req, timeout=15) as resp:
                 raw_text = resp.read().decode("utf-8", errors="ignore").strip()
-            if url.endswith(".json"):
-                data = json.loads(raw_text)
-                for out in data.get("outbounds", []):
-                    if out.get("type") == "vless" and out.get("tls", {}).get("reality", {}).get("enabled"):
-                        srv = out.get("server") or ""
-                        prt = out.get("server_port") or 0
-                        sni = out.get("tls", {}).get("server_name") or ""
-                        if is_clean_target(srv, prt, sni):
-                            key = (srv, prt, out.get("uuid"))
-                            if key not in seen:
-                                seen.add(key)
-                                out["tag"] = "spotify-out"
-                                nodes.append(out)
-            else:
-                if "://" not in raw_text:
-                    try:
-                        raw_text = base64.b64decode(raw_text).decode("utf-8", errors="ignore")
-                    except Exception:
-                        pass
-                for line in raw_text.splitlines():
-                    node = parse_vless_uri(line.strip())
-                    if node:
-                        key = (node["server"], node["server_port"], node["uuid"])
-                        if key not in seen:
-                            seen.add(key)
-                            nodes.append(node)
+            if "://" not in raw_text:
+                try:
+                    raw_text = base64.b64decode(raw_text).decode("utf-8", errors="ignore")
+                except Exception:
+                    pass
+            for line in raw_text.splitlines():
+                node = parse_vless_uri(line.strip())
+                if node:
+                    key = (node["server"], node["server_port"], node["uuid"])
+                    if key not in seen:
+                        seen.add(key)
+                        nodes.append(node)
         except Exception as e:
             print(f"Skip source {url}: {e}")
     return nodes
@@ -160,16 +138,11 @@ def test_worker(args):
         code, spd, ttfb = res.split(":")
         spd_val = float(spd)
         ttfb_val = float(ttfb)
-        if code == "200" and spd_val >= 50000 and ttfb_val <= 3.0:
+        if code == "200" and spd_val >= 80000 and ttfb_val <= 2.5:
             with open(f"/tmp/page_{port}_{idx}.html", "r", errors="ignore") as pf:
                 html = pf.read()
             if "Spotify" in html and "not available in your country" not in html.lower():
-                ai_html = subprocess.check_output(
-                    ["curl", "-sL", "-m", "5", "-x", f"socks5h://127.0.0.1:{port}", AI_URL],
-                    text=True, errors="ignore"
-                )
-                if "chatgpt" in ai_html.lower() or "openai" in ai_html.lower():
-                    return (spd_val, ttfb_val, node)
+                return (spd_val, ttfb_val, node)
     except Exception:
         pass
     finally:
@@ -178,8 +151,8 @@ def test_worker(args):
     return None
 
 def main():
-    nodes = fetch_nodes()[:300]
-    print(f"Testing {len(nodes)} real non-CF VPS nodes on standard ports...")
+    nodes = fetch_nodes()[:250]
+    print(f"Testing {len(nodes)} BLACK_VLESS_RUS nodes strictly for Spotify...")
     good = []
     with ThreadPoolExecutor(max_workers=12) as pool:
         for res in pool.map(test_worker, enumerate(nodes)):
@@ -195,7 +168,7 @@ def main():
     }
     with open("spotify_nodes.json", "w") as f:
         json.dump(out_data, f, indent=2)
-    print(f"Saved {len(good)} top real VPS nodes to spotify_nodes.json")
+    print(f"Saved {len(good)} top Spotify nodes to spotify_nodes.json")
 
 if __name__ == "__main__":
     main()
