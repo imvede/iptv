@@ -1,14 +1,12 @@
 #!/bin/sh
 SP_URL="https://open.""spotify.com"
-AI_URL="https://chat""gpt.com"
 
 CUR_RES=$(curl -s -o /dev/null -w "%{http_code}:%{speed_download}" -m 4 -x socks5h://127.0.0.1:8090 "$SP_URL" 2>/dev/null)
 CODE=$(echo "$CUR_RES" | cut -d: -f1)
 SPD=$(echo "$CUR_RES" | cut -d: -f2 | cut -d. -f1)
-AI_CODE=$(curl -s -o /dev/null -w "%{http_code}" -m 4 -x socks5h://127.0.0.1:8090 "$AI_URL" 2>/dev/null)
 
-if [ "$CODE" = "200" ] && [ "${SPD:-0}" -ge 30000 ] && [ "$AI_CODE" != "000" ] && [ "$AI_CODE" != "403" ]; then
-    echo "Spotify/AI proxy is OK (${SPD} B/s, AI=${AI_CODE})"
+if [ "$CODE" = "200" ] && [ "${SPD:-0}" -ge 40000 ]; then
+    echo "Spotify proxy is OK (${SPD} B/s)"
     exit 0
 fi
 
@@ -17,15 +15,15 @@ H2="githubusercontent.com"
 curl -s -m 10 "https://${H1}${H2}/imvede/iptv/main/spotify_nodes.json" -o /tmp/gh_nodes.json || exit 1
 
 i=0
-while [ $i -lt 30 ]; do
+while [ $i -lt 25 ]; do
     NODE=$(jsonfilter -i /tmp/gh_nodes.json -e "@.nodes[$i]" 2>/dev/null)
     [ -z "$NODE" ] && break
     i=$((i + 1))
     SRV=$(echo "$NODE" | jsonfilter -e "@.server")
     PRT=$(echo "$NODE" | jsonfilter -e "@.server_port")
-    curl -s --connect-timeout 1 -m 1 "http://${SRV}:${PRT}" >/dev/null 2>&1
+    curl -s --connect-timeout 2 -m 2 "http://${SRV}:${PRT}" >/dev/null 2>&1
     [ $? -eq 28 ] && continue
-    echo "Testing reachable node #$i ($SRV:$PRT)..."
+    echo "Testing reachable Spotify node #$i ($SRV:$PRT)..."
 
     cat << JSON > /tmp/test_sp.json
 {
@@ -44,14 +42,13 @@ JSON
     RES=$(curl -s -o /tmp/sp_page.html -w "%{http_code}:%{speed_download}" -m 4 -x socks5h://127.0.0.1:8089 "$SP_URL" 2>/dev/null)
     RC=$(echo "$RES" | cut -d: -f1)
     RS=$(echo "$RES" | cut -d: -f2 | cut -d. -f1)
-    AC=$(curl -s -o /dev/null -w "%{http_code}" -m 4 -x socks5h://127.0.0.1:8089 "$AI_URL" 2>/dev/null)
 
-    if [ "$RC" = "200" ] && grep -q "Spotify" /tmp/sp_page.html 2>/dev/null && [ "$AC" != "000" ] && [ "$AC" != "403" ]; then
+    if [ "$RC" = "200" ] && grep -q "Spotify" /tmp/sp_page.html 2>/dev/null; then
         kill $PID_T 2>/dev/null
         sed 's/"listen_port": 8089/"listen_port": 8090/' /tmp/test_sp.json > /etc/spotify.json
         /etc/init.d/spotify-proxy restart
         rm -f /tmp/test_sp.json /tmp/gh_nodes.json /tmp/sp_page.html
-        echo "SUCCESS at clean node #$i (${RS} B/s, AI=${AC})"
+        echo "SUCCESS at Spotify node #$i (${RS} B/s)"
         exit 0
     fi
     kill $PID_T 2>/dev/null
